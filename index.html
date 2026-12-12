@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUTTING EDGE PRODUCTIONS // Broadcast, Projection & Event A/V</title>
+  <meta name="description" content="Cutting Edge Productions — Over 25 years of A/V, TV & Film leadership. Full-service video, audio, lighting, large-scale projection, and LA TV studio." />
+
+  <!-- Google Fonts: Orbitron (Futuristic Display), Rajdhani (Tech Body), JetBrains Mono (HUD Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    :root {
+      --bg-primary: #030408;
+      --bg-secondary: #080b14;
+      --glass-bg: rgba(12, 18, 32, 0.55);
+      --glass-bg-hover: rgba(20, 30, 52, 0.75);
+      --glass-border: rgba(0, 240, 255, 0.22);
+      --glass-border-hover: rgba(255, 59, 48, 0.75);
+      --accent-crimson: #ff2a4b;
+      --accent-sunset: #ff6b2b;
+      --accent-cyan: #00f0ff;
+      --gradient-brand: linear-gradient(135deg, #ff2a4b 0%, #ff7b00 50%, #00f0ff 100%);
+      --gradient-crimson: linear-gradient(135deg, #ff1e42 0%, #ff6b2b 100%);
+      --text-main: #f5f8ff;
+      --text-muted: #b4c2dc;
+      --text-dim: #7384a6;
+      --font-display: 'Orbitron', sans-serif;
+      --font-body: 'Rajdhani', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --nav-height: 92px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 18px; /* Enlarged base root font size */
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Interactive Cursor Spotlight */
+    #cursor-spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, rgba(255, 42, 75, 0.08) 45%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    /* Futuristic Cyber Grid + Scanline Overlay */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 240, 255, 0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 125px 0;
+      position: relative;
+    }
+
+    /* Futuristic Chamfered Cut Utility */
+    .cyber-cut {
+      clip-path: polygon(
+        0 18px,
+        18px 0,
+        calc(100% - 18px) 0,
+        100% 18px,
+        100% calc(100% - 18px),
+        calc(100% - 18px) 100%,
+        18px 100%,
+        0 calc(100% - 18px)
+      );
+    }
+
+    /* Typography & HUD Badges */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      padding: 8px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+    }
+
+    .section-title {
+      font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      margin-bottom: 22px;
+      text-shadow: 0 0 30px rgba(0, 240, 255, 0.18);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.28rem;
+      font-weight: 500;
+      max-width: 760px;
+      margin-bottom: 60px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-crimson);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 42, 75, 0.35));
+    }
+
+    .cyan-glow {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px 36px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: none;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    }
+
+    .btn-primary {
+      background: var(--gradient-crimson);
+      color: #fff;
+      box-shadow: 0 0 32px rgba(255, 42, 75, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 46px rgba(255, 107, 43, 0.85);
+    }
+
+    .btn-glass {
+      background: rgba(0, 240, 255, 0.08);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(0, 240, 255, 0.18);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.35);
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.12);
+      background: rgba(3, 4, 8, 0.65);
+      backdrop-filter: blur(16px);
+    }
+
+    header.scrolled {
+      background: rgba(3, 4, 8, 0.92);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      background: var(--gradient-crimson);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(255, 42, 75, 0.6);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text strong {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--accent-cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      width: 48px;
+      height: 48px;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    /* 1. HERO SECTION */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--nav-height) + 45px);
+      padding-bottom: 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 78% 28%, rgba(255, 42, 75, 0.25), transparent 48%),
+        radial-gradient(circle at 18% 72%, rgba(0, 240, 255, 0.18), transparent 48%);
+      z-index: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(0, 240, 255, 0.07);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 28px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-crimson);
+      box-shadow: 0 0 14px var(--accent-crimson);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.45; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.85rem, 5.4vw, 4.75rem);
+      font-weight: 900;
+      margin-bottom: 24px;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+    }
+
+    .typewriter-wrap {
+      display: inline-block;
+      min-height: 1.2em;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 4px;
+      height: 0.9em;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 14px var(--accent-cyan);
+      margin-left: 6px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-desc {
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      max-width: 660px;
+      margin-bottom: 40px;
+      line-height: 1.65;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .hero-phones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(0, 240, 255, 0.22);
+    }
+
+    .hero-phone-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      transition: color 0.2s ease;
+    }
+
+    .hero-phone-item i {
+      color: var(--accent-cyan);
+      font-size: 1.1rem;
+    }
+
+    .hero-phone-item strong {
+      color: #fff;
+    }
+
+    .hero-phone-item:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Futuristic Telemetry Card */
+    .hero-visual-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 32px;
+      backdrop-filter: blur(22px);
+      box-shadow: 0 0 60px rgba(0, 240, 255, 0.12), inset 0 0 30px rgba(0, 240, 255, 0.05);
+      position: relative;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .studio-monitor {
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a060e 0%, #520d1c 45%, #a81c24 80%, #ff5e2b 100%);
+      padding: 30px;
+      position: relative;
+      border: 1px solid rgba(255, 107, 43, 0.55);
+      margin-bottom: 24px;
+    }
+
+    .monitor-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #fff;
+      margin-bottom: 44px;
+    }
+
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 42, 75, 0.6);
+      padding: 6px 12px;
+      font-weight: 700;
+    }
+
+    .monitor-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .monitor-sub {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-spec-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .hero-spec {
+      background: rgba(3, 6, 14, 0.75);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      padding: 16px 18px;
+    }
+
+    .hero-spec span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .hero-spec strong {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* 2. ABOUT SECTION */
+    #about {
+      background: linear-gradient(180deg, transparent 0%, rgba(8, 12, 24, 0.92) 50%, transparent 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .founder-frame {
+      position: relative;
+      padding: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.1);
+    }
+
+    .founder-visual {
+      aspect-ratio: 4 / 4.6;
+      background: 
+        radial-gradient(circle at 50% 35%, rgba(255, 107, 43, 0.9) 0%, rgba(210, 25, 60, 0.75) 38%, rgba(10, 12, 24, 0.98) 78%),
+        linear-gradient(180deg, #1a0b14, #05070e);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+    }
+
+    .founder-visual::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .projector-beam {
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 145%;
+      height: 78%;
+      background: conic-gradient(from 155deg at 50% 0%, transparent 0deg, rgba(255, 160, 95, 0.28) 25deg, transparent 50deg);
+      pointer-events: none;
+    }
+
+    .founder-monogram {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -62%);
+      width: 130px;
+      height: 130px;
+      background: rgba(3, 6, 14, 0.75);
+      border: 2px solid var(--accent-cyan);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #fff;
+      clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+    }
+
+    .founder-caption {
+      position: relative;
+      z-index: 2;
+      background: rgba(3, 6, 14, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      padding: 20px 22px;
+    }
+
+    .founder-caption h4 {
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .founder-caption p {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .milestone-highlight {
+      margin-top: 32px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(255, 42, 75, 0.14), rgba(0, 240, 255, 0.06));
+      border-left: 5px solid var(--accent-crimson);
+      border-top: 1px solid rgba(255, 42, 75, 0.35);
+      border-right: 1px solid rgba(0, 240, 255, 0.25);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+    }
+
+    .milestone-highlight h4 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .milestone-highlight h4 i {
+      color: var(--accent-sunset);
+      font-size: 1.4rem;
+    }
+
+    .milestone-highlight p {
+      font-size: 1.15rem;
+      color: #e6eeff;
+      line-height: 1.65;
+    }
+
+    .about-copy p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 1.22rem;
+      font-weight: 500;
+    }
+
+    /* 3. SERVICES SECTION */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 36px 32px;
+      backdrop-filter: blur(16px);
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-brand);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      background: var(--glass-bg-hover);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 20px 50px rgba(0, 240, 255, 0.16);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      color: var(--accent-cyan);
+      margin-bottom: 24px;
+      transition: all 0.3s ease;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.08);
+      background: var(--gradient-crimson);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(255, 42, 75, 0.6);
+    }
+
+    .service-card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 1.12rem;
+      margin-bottom: 24px;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .service-tags li {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      background: rgba(0, 240, 255, 0.07);
+      color: #dce8ff;
+      border: 1px solid rgba(0, 240, 255, 0.22);
+    }
+
+    /* 4. WHY US SECTION */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .stat-box {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 34px 24px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 0 25px rgba(0, 240, 255, 0.04);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 3.45rem);
+      font-weight: 900;
+      color: var(--accent-cyan);
+      text-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .edge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .edge-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 36px;
+    }
+
+    .edge-card i {
+      font-size: 1.9rem;
+      color: var(--accent-sunset);
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 43, 0.5));
+    }
+
+    .edge-card h3 {
+      font-size: 1.38rem;
+      margin-bottom: 12px;
+    }
+
+    .edge-card p {
+      color: var(--text-muted);
+      font-size: 1.12rem;
+    }
+
+    /* 5. TESTIMONIALS (SWIPER) */
+    .testimonial-swiper {
+      padding-bottom: 56px !important;
+    }
+
+    .testimonial-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 38px;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(16px);
+    }
+
+    .quote-stars {
+      color: var(--accent-cyan);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+    }
+
+    .testimonial-text {
+      font-size: 1.18rem;
+      color: #eef4ff;
+      font-style: italic;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .client-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid rgba(0, 240, 255, 0.2);
+      padding-top: 20px;
+    }
+
+    .client-avatar {
+      width: 52px;
+      height: 52px;
+      background: var(--gradient-crimson);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      font-family: var(--font-display);
+      color: #fff;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    .client-meta strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+    }
+
+    .client-meta span {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      background: var(--text-dim);
+      opacity: 0.6;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+      opacity: 1;
+    }
+
+    /* 6. GALLERY / SHOWCASE SECTION + LIGHTBOX */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16 / 11;
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+    }
+
+    .gallery-art {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      position: relative;
+    }
+
+    .gallery-item:hover .gallery-art {
+      transform: scale(1.06);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3, 4, 8, 0.95) 15%, rgba(3, 4, 8, 0.3) 65%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px;
+      transition: background 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: linear-gradient(to top, rgba(3, 4, 8, 0.98) 25%, rgba(0, 240, 255, 0.16) 100%);
+    }
+
+    .gallery-badge {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 12px;
+      background: rgba(3, 4, 8, 0.8);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      margin-bottom: auto;
+    }
+
+    .gallery-overlay h4 {
+      font-size: 1.32rem;
+      margin-bottom: 6px;
+    }
+
+    .gallery-overlay p {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-zoom-icon {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      background: rgba(0, 240, 255, 0.15);
+      border: 1px solid var(--accent-cyan);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      color: var(--accent-cyan);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: all 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-zoom-icon {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 3, 7, 0.94);
+      backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-content {
+      background: #090d18;
+      border: 1px solid var(--accent-cyan);
+      max-width: 820px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 80px rgba(0, 240, 255, 0.25);
+    }
+
+    .lightbox-banner {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #fff;
+      position: relative;
+    }
+
+    .lightbox-body {
+      padding: 38px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 46px;
+      height: 46px;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-size: 1.25rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    /* 7. CONTACT SECTION */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info-card,
+    .contact-form-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 42px;
+      backdrop-filter: blur(16px);
+    }
+
+    .contact-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      margin: 32px 0;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .contact-detail-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--accent-cyan);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail a,
+    .contact-detail p {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.18rem;
+    }
+
+    .contact-detail span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 16px 18px;
+      background: rgba(3, 6, 14, 0.75);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 1.12rem;
+      transition: all 0.25s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+    }
+
+    /* 8. FOOTER */
+    footer {
+      border-top: 1px solid rgba(0, 240, 255, 0.25);
+      padding: 68px 0 42px;
+      background: #020306;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-links a {
+      width: 48px;
+      height: 48px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: grid;
+      place-items: center;
+      color: var(--accent-cyan);
+      font-size: 1.15rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .social-links a:hover {
+      color: #fff;
+      border-color: var(--accent-crimson);
+      background: rgba(255, 42, 75, 0.25);
+    }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--text-dim);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .edge-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      html {
+        font-size: 16px;
+      }
+
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        background: rgba(3, 4, 8, 0.98);
+        backdrop-filter: blur(20px);
+        padding: 28px;
+        border-bottom: 1px solid var(--accent-cyan);
+        gap: 20px;
+      }
+
+      .mobile-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .edge-grid,
+      .gallery-grid,
+      .form-row,
+      .hero-spec-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor Spotlight, Cyber Grid & Scanlines -->
+  <div id="cursor-spotlight"></div>
+  <div class="ambient-grid"></div>
+  <div class="scanlines"></div>
+
+  <!-- NAVIGATION -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-logo">
+        <div class="logo-mark">CE</div>
+        <div class="logo-text">
+          <strong>CUTTING EDGE</strong>
+          <span>PRODUCTIONS // HQ</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#about">Story</a></li>
+        <li><a href="#services">Systems</a></li>
+        <li><a href="#why-us">Specs</a></li>
+        <li><a href="#gallery">Showcase</a></li>
+        <li><a href="#contact">Deploy</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary" style="padding: 13px 24px; font-size: 0.9rem;">
+          Get a Quote
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="hero">
+    <div class="hero-backdrop"></div>
+    <div class="container hero-grid">
+      <div data-aos="fade-up" data-aos-duration="800">
+        <div class="hero-status">
+          <span class="pulse-dot"></span>
+          <span>SYS.ONLINE // LA TV STUDIO &amp; NATIONWIDE A/V</span>
+        </div>
+
+        <h1 class="hero-title">
+          The Choice Is Clear For <br />
+          <span class="gradient-text typewriter-wrap" id="typewriter"></span><span class="typewriter-cursor"></span>
+        </h1>
+
+        <p class="hero-desc">
+          Engineered over 25+ years of A/V, TV, and Film leadership. Cutting Edge Productions deploys next-generation video, audio, lighting, and monumental projection systems for broadcasts, live events, and corporate productions nationwide.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fa-solid fa-bolt"></i> Initiate Project
+          </a>
+          <a href="#gallery" class="btn btn-glass">
+            <i class="fa-solid fa-play"></i> Inspect Showcase
+          </a>
+        </div>
+
+        <div class="hero-phones">
+          <a href="tel:3103264500" class="hero-phone-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>LA / SOUTH BAY: <strong>(310) 326-4500</strong></span>
+          </a>
+          <a href="tel:8185030400" class="hero-phone-item">
+            <i class="fa-solid fa-satellite-dish"></i>
+            <span>STUDIO / VALLEY: <strong>(818) 503-0400</strong></span>
+          </a>
+        </div>
+      </div>
+
+      <div data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
+        <div class="hero-visual-card cyber-cut">
+          <div class="studio-monitor cyber-cut">
+            <div class="monitor-hud">
+              <span class="rec-badge"><span class="pulse-dot"></span> LIVE // 4K-3D</span>
+              <span>LOS ANGELES HQ</span>
+            </div>
+            <div class="monitor-title">Broadcast &amp; Live Event Engineering</div>
+            <div class="monitor-sub">200-FT ARCHITECTURAL PROJECTION • LED ARRAYS • FULL TV STUDIO</div>
+          </div>
+
+          <div class="hero-spec-list">
+            <div class="hero-spec">
+              <span>// EXPERIENCE</span>
+              <strong>25+ Years Industry Lead</strong>
+            </div>
+            <div class="hero-spec">
+              <span>// DEPLOYMENT</span>
+              <strong>Nationwide Dispatch</strong>
+            </div>
+            <div class="hero-spec">
+              <span>// SOUNDSTAGE</span>
+              <strong>Full-Scale LA TV Studio</strong>
+            </div>
+            <div class="hero-spec">
+              <span>// ARCHITECTURE</span>
+              <strong>All Sizes &amp; Budgets</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT SECTION -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="founder-frame cyber-cut" data-aos="fade-right">
+        <div class="founder-visual">
+          <div class="projector-beam"></div>
+          <div class="founder-monogram">BD</div>
+          <div class="founder-caption">
+            <h4>Bill Dedes</h4>
+            <p>// FOUNDER &amp; LEAD PROJECTION ARCHITECT</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-copy" data-aos="fade-left">
+        <div class="section-eyebrow">
+          <i class="fa-solid fa-film"></i> // ORIGIN &amp; COMMAND
+        </div>
+        <h2 class="section-title">
+          Where Future Tech Meets <span class="gradient-text">Cinematic Vision</span>
+        </h2>
+        <p>
+          Founded and led by <strong>Bill Dedes</strong>, Cutting Edge Productions has spent over 25 years empowering production companies, event planners, and corporate clients to dominate their communication goals in Media, Meetings, and Live Events.
+        </p>
+        <p>
+          Operating a full-blown television studio at our Los Angeles headquarters alongside nationwide field production teams, we fuse modern video, audio, and lighting hardware with battle-tested engineering—scaling seamlessly to projects of every size and budget.
+        </p>
+
+        <div class="milestone-highlight cyber-cut">
+          <h4>
+            <i class="fa-solid fa-award"></i> BENCHMARK DEPLOYMENT: 200 FEET OF SUNSET WITH ADELE
+          </h4>
+          <p>
+            When Adele required an unforgettable visual backdrop for a 7-minute music video, Cutting Edge Productions engineered a monumental projection array across a <strong>5-story tall building</strong>—spanning <strong>200 feet wide</strong>. Not only did Bill Dedes architect the entire projection system, he personally captured the iconic red sunset photograph projected throughout the film.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES SECTION -->
+  <section id="services">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">
+          <i class="fa-solid fa-sliders"></i> // CAPABILITY MATRIX
+        </div>
+        <h2 class="section-title">
+          End-to-End Video, Audio &amp; <span class="gradient-text">Lighting Systems</span>
+        </h2>
+        <p class="section-subtitle">
+          From multi-camera broadcast soundstages to architectural projection mapping and high-stakes corporate general sessions, we deploy the hardware and crew to execute flawlessly.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card cyber-cut" data-aos="fade-up" data-aos-delay="50">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+            <h3>Large Scale Projection &amp; Visual FX</h3>
+            <p>Monumental architectural mapping, high-lumen projection systems, and broadcast-grade TV &amp; film visual effects engineered for maximum visual impact.</p>
+          </div>
+          <ul class="service-tags">
+            <li>Large Scale Projection</li>
+            <li>TV &amp; Film Visual Effects</li>
+            <li>High Definition &amp; 3D</li>
+          </ul>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card cyber-cut" data-aos="fade-up" data-aos-delay="100">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-tv"></i></div>
+            <h3>LED Screens, Displays &amp; Lighting</h3>
+            <p>Seamless modular LED walls, concert-grade intelligent lighting rigs, and ultra-crisp LCD &amp; plasma flatscreens calibrated to any venue footprint.</p>
+          </div>
+          <ul class="service-tags">
+            <li>LED Screens &amp; Lighting</li>
+            <li>LCD &amp; Plasma Flatscreens</li>
+            <li>Intelligent Stage Rigs</li>
+          </ul>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card cyber-cut" data-aos="fade-up" data-aos-delay="150">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-clapperboard"></i></div>
+            <h3>Broadcast Cameras &amp; LA TV Studio</h3>
+            <p>Multi-camera recording packages and full access to our turnkey television production studio at our Los Angeles headquarters.</p>
+          </div>
+          <ul class="service-tags">
+            <li>Cameras &amp; Recording</li>
+            <li>LA TV Studio</li>
+            <li>Broadcast Switching</li>
+          </ul>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card cyber-cut" data-aos="fade-up" data-aos-delay="200">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+            <h3>General Sessions &amp; Tradeshows</h3>
+            <p>Complete audio-visual production for keynotes, multi-room break-out sessions, and show-stopping tradeshow exhibits nationwide.</p>
+          </div>
+          <ul class="service-tags">
+            <li>General Sessions</li>
+            <li>Break-Out Rooms</li>
+            <li>Tradeshow Support</li>
+            <li>Meetings &amp; Events</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY US SECTION -->
+  <section id="why-us">
+    <div class="container">
+      <div class="stats-bar" data-aos="fade-up">
+        <div class="stat-box cyber-cut">
+          <div class="stat-number" data-target="25" data-suffix="+">0</div>
+          <div class="stat-label">Years Industry Lead</div>
+        </div>
+        <div class="stat-box cyber-cut">
+          <div class="stat-number" data-target="200" data-suffix=" FT">0</div>
+          <div class="stat-label">Single-Canvas Projection</div>
+        </div>
+        <div class="stat-box cyber-cut">
+          <div class="stat-number" data-target="50" data-suffix=" STATES">0</div>
+          <div class="stat-label">Nationwide Reach</div>
+        </div>
+        <div class="stat-box cyber-cut">
+          <div class="stat-number" data-target="100" data-suffix="%">0</div>
+          <div class="stat-label">Budget Scalability</div>
+        </div>
+      </div>
+
+      <div class="edge-grid">
+        <div class="edge-card cyber-cut" data-aos="fade-up" data-aos-delay="50">
+          <i class="fa-solid fa-building-columns"></i>
+          <h3>In-House Los Angeles TV Studio</h3>
+          <p>Unlike rental-only houses, we operate a full-scale television studio right at our LA headquarters—giving you soundstage reliability and rapid pre-production testing.</p>
+        </div>
+
+        <div class="edge-card cyber-cut" data-aos="fade-up" data-aos-delay="100">
+          <i class="fa-solid fa-microchip"></i>
+          <h3>Next-Gen Tech + Veteran Crew</h3>
+          <p>We unite the latest HD/3D video, LED, and audio technologies with 25+ years of live broadcast troubleshooting so nothing is left to chance.</p>
+        </div>
+
+        <div class="edge-card cyber-cut" data-aos="fade-up" data-aos-delay="150">
+          <i class="fa-solid fa-layer-group"></i>
+          <h3>Engineered For Any Budget</h3>
+          <p>Whether you're staging an intimate executive break-out room or a 5-story exterior projection spectacle, we architect smart solutions that respect your bottom line.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TESTIMONIALS SECTION -->
+  <section id="testimonials">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">
+          <i class="fa-solid fa-quote-left"></i> // TRANSMISSION LOGS
+        </div>
+        <h2 class="section-title">
+          Trusted by Producers, Planners &amp; <span class="gradient-text">Brands</span>
+        </h2>
+        <p class="section-subtitle">
+          Hear from the production teams and corporate event leaders who rely on Bill Dedes and the Cutting Edge crew when the spotlight turns on.
+        </p>
+      </div>
+
+      <div class="swiper testimonial-swiper" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide testimonial-card cyber-cut">
+            <div>
+              <div class="quote-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">
+                "Bill and the Cutting Edge team solved a projection challenge nobody else thought was possible on schedule. Their eye for color accuracy, brightness, and camera sync made our shoot effortless."
+              </p>
+            </div>
+            <div class="client-meta">
+              <div class="client-avatar">EP</div>
+              <div>
+                <strong>Executive Producer</strong>
+                <span>Music Video &amp; Commercial Production, Los Angeles</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide testimonial-card cyber-cut">
+            <div>
+              <div class="quote-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">
+                "From our main general session LED wall to twelve simultaneous break-out rooms, Cutting Edge handled every cable, cue, and last-minute deck change without breaking a sweat."
+              </p>
+            </div>
+            <div class="client-meta">
+              <div class="client-avatar">CD</div>
+              <div>
+                <strong>Corporate Event Director</strong>
+                <span>National Annual Leadership Summit</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide testimonial-card cyber-cut">
+            <div>
+              <div class="quote-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="testimonial-text">
+                "Having access to their Los Angeles TV studio plus nationwide tradeshow support makes Cutting Edge our single go-to A/V partner. Top-tier gear paired with genuine accountability."
+              </p>
+            </div>
+            <div class="client-meta">
+              <div class="client-avatar">VP</div>
+              <div>
+                <strong>VP of Brand Experiences</strong>
+                <span>Global Technology Exhibitor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GALLERY / SHOWCASE SECTION -->
+  <section id="gallery">
+    <div class="container">
+      <div data-aos="fade-up">
+        <div class="section-eyebrow">
+          <i class="fa-solid fa-photo-film"></i> // ARCHIVE &amp; SHOWCASE
+        </div>
+        <h2 class="section-title">
+          Samples of Our <span class="gradient-text">Work</span>
+        </h2>
+        <p class="section-subtitle">
+          Click on each gallery below to view samples of our work and inspect technical deployment specifications.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Item 1 -->
+        <div class="gallery-item cyber-cut" data-aos="fade-up" data-aos-delay="50"
+             data-title="5-Story Architectural Projection — Adele Music Video"
+             data-category="Large Scale Projection & Photography"
+             data-bg="linear-gradient(135deg, #2b0912, #9e1b24, #ff5e3a)"
+             data-icon="fa-solid fa-film"
+             data-desc="Engineered a 200-foot-wide high-lumen projection array onto a 5-story building exterior for a continuous 7-minute music video performance. Featuring custom sunset photography captured directly by founder Bill Dedes.">
+          <div class="gallery-art" style="background: linear-gradient(135deg, #2b0912, #9e1b24, #ff5e3a);">
+            <span class="gallery-badge">Large Scale Projection</span>
+            <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+          <div class="gallery-overlay">
+            <h4>200' Sunset Projection</h4>
+            <p>5-story building mapping for Adele's 7-minute video</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item cyber-cut" data-aos="fade-up" data-aos-delay="100"
+             data-title="Los Angeles Broadcast TV Studio"
+             data-category="Cameras, Recording & Studio"
+             data-bg="linear-gradient(135deg, #0b192c, #1e3e62, #00d2ff)"
+             data-icon="fa-solid fa-video"
+             data-desc="Full-blown television studio at our Los Angeles headquarters equipped with multi-camera HD/4K recording, broadcast lighting grids, control room switching, and green-screen visual effects capabilities.">
+          <div class="gallery-art" style="background: linear-gradient(135deg, #0b192c, #1e3e62, #00a8cc);">
+            <span class="gallery-badge">LA TV Studio</span>
+            <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+          <div class="gallery-overlay">
+            <h4>Los Angeles TV Studio</h4>
+            <p>Turnkey multi-camera broadcast &amp; VFX stage</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item cyber-cut" data-aos="fade-up" data-aos-delay="150"
+             data-title="Corporate General Sessions & Keynotes"
+             data-category="Meetings & Events"
+             data-bg="linear-gradient(135deg, #161229, #3b1e54, #ff3b30)"
+             data-icon="fa-solid fa-users-rectangle"
+             data-desc="Widescreen seamless projection, line-array concert audio, stage wash lighting, and confidence monitors for high-profile corporate general sessions and multi-room break-out tracks.">
+          <div class="gallery-art" style="background: linear-gradient(135deg, #161229, #3b1e54, #d63447);">
+            <span class="gallery-badge">General Sessions</span>
+            <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+          <div class="gallery-overlay">
+            <h4>Executive General Sessions</h4>
+            <p>Widescreen projection, audio &amp; break-out rooms</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item cyber-cut" data-aos="fade-up" data-aos-delay="200"
+             data-title="Modular LED Walls & Intelligent Lighting"
+             data-category="LED Screens & Lighting"
+             data-bg="linear-gradient(135deg, #0f172a, #1d4ed8, #38bdf8)"
+             data-icon="fa-solid fa-border-all"
+             data-desc="High-refresh-rate fine-pitch LED video walls paired with DMX-programmed intelligent stage lighting for live television tapings, concerts, and brand launches.">
+          <div class="gallery-art" style="background: linear-gradient(135deg, #0f172a, #1e40af, #0284c7);">
+            <span class="gallery-badge">LED &amp; Lighting</span>
+            <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+          <div class="gallery-overlay">
+            <h4>LED Walls &amp; Stage Lighting</h4>
+            <p>Fine-pitch LED displays &amp; dynamic rigging</p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item cyber-cut" data-aos="fade-up" data-aos-delay="250"
+             data-title="National Tradeshow Exhibit Support"
+             data-category="Tradeshow Support"
+             data-bg="linear-gradient(135deg, #1f1410, #7c2d12, #ea580c)"
+             data-icon="fa-solid fa-display"
+             data-desc="Custom booth A/V integration featuring ultra-bright LCD & plasma flatscreens, interactive 3D product showcases, and dedicated on-site show engineers.">
+          <div class="gallery-art" style="background: linear-gradient(135deg, #1f1410, #7c2d12, #ea580c);">
+            <span class="gallery-badge">Tradeshow Support</span>
+            <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+          <div class="gallery-overlay">
+            <h4>Tradeshow Exhibit A/V</h4>
+            <p>LCD/Plasma arrays, 3D demos &amp; on-site tech crew</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-item cyber-cut" data-aos="fade-up" data-aos-delay="300"
+             data-title="TV & Film Visual Effects Playback"
+             data-category="TV & Film Visual Effects"
+             data-bg="linear-gradient(135deg, #091512, #115e59, #14b8a6)"
+             data-icon="fa-solid fa-wand-magic-sparkles"
+             data-desc="On-set video playback, genlocked monitors, and real-time in-camera visual effects projection for major motion pictures and network television series.">
+          <div class="gallery-art" style="background: linear-gradient(135deg, #091512, #115e59, #0d9488);">
+            <span class="gallery-badge">TV &amp; Film VFX</span>
+            <span class="gallery-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+          </div>
+          <div class="gallery-overlay">
+            <h4>TV &amp; Film Visual Effects</h4>
+            <p>Genlocked on-set playback &amp; in-camera effects</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-content cyber-cut">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="lightbox-banner" id="lightboxBanner">
+        <i id="lightboxIcon" class="fa-solid fa-film"></i>
+      </div>
+      <div class="lightbox-body">
+        <span class="section-eyebrow" id="lightboxCategory" style="margin-bottom: 14px;">Category</span>
+        <h3 id="lightboxTitle" style="font-size: 1.85rem; margin-bottom: 14px;">Project Title</h3>
+        <p id="lightboxDesc" style="color: var(--text-muted); font-size: 1.18rem; margin-bottom: 28px;">Project description goes here.</p>
+        <a href="#contact" class="btn btn-primary" id="lightboxCta">
+          Request Similar Setup
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. CONTACT SECTION -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info-card cyber-cut" data-aos="fade-right">
+        <div class="section-eyebrow">
+          <i class="fa-solid fa-headset"></i> // DIRECT COMMS
+        </div>
+        <h2 class="section-title" style="font-size: 2.5rem;">
+          Ready to Make Your Next Event <span class="gradient-text">Unforgettable?</span>
+        </h2>
+        <p style="color: var(--text-muted); font-size: 1.18rem;">
+          Give Bill Dedes and the Cutting Edge Productions team a call or transmit your project specs. We look forward to working with you.
+        </p>
+
+        <div class="contact-detail-list">
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <span>Los Angeles / South Bay Office</span>
+              <a href="tel:3103264500">(310) 326-4500</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <div>
+              <span>Studio &amp; Valley Operations</span>
+              <a href="tel:8185030400">(818) 503-0400</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <span>Direct Production Inquiries</span>
+              <a href="mailto:info@cuttingedgeproductions.tv">info@cuttingedgeproductions.tv</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <span>Headquarters &amp; TV Studio</span>
+              <p>Los Angeles, CA — Serving Clients Nationwide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card cyber-cut" data-aos="fade-left">
+        <h3 style="font-size: 1.75rem; margin-bottom: 8px;">Transmit Project Brief</h3>
+        <p style="color: var(--text-muted); font-size: 1.08rem; margin-bottom: 26px;">
+          Enter your event or shoot parameters below to launch a direct inquiry to our production desk.
+        </p>
+
+        <form id="quoteForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="clientName">Your Name *</label>
+              <input type="text" id="clientName" class="form-control" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="clientCompany">Company / Production</label>
+              <input type="text" id="clientCompany" class="form-control" placeholder="Acme Media" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="clientEmail">Email Address *</label>
+              <input type="email" id="clientEmail" class="form-control" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="serviceSelect">Primary System Needed</label>
+              <select id="serviceSelect" class="form-control">
+                <option value="Large Scale Projection">Large Scale Projection</option>
+                <option value="LED Screens & Lighting">LED Screens &amp; Lighting</option>
+                <option value="LA TV Studio / Cameras & Recording">LA TV Studio / Cameras &amp; Recording</option>
+                <option value="General Session / Meetings & Events">General Session / Meetings &amp; Events</option>
+                <option value="Tradeshow Support">Tradeshow Support</option>
+                <option value="TV & Film Visual Effects">TV &amp; Film Visual Effects</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="projectDetails">Project Dates, Location &amp; Goals *</label>
+            <textarea id="projectDetails" rows="4" class="form-control" placeholder="Tell us about your event dates, venue city, screen/projection needs, or studio schedule..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fa-solid fa-paper-plane"></i> Transmit to info@cuttingedgeproductions.tv
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="#hero" class="brand-logo">
+          <div class="logo-mark">CE</div>
+          <div class="logo-text">
+            <strong>CUTTING EDGE</strong>
+            <span>PRODUCTIONS // HQ</span>
+          </div>
+        </a>
+
+        <ul class="footer-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">Story</a></li>
+          <li><a href="#services">Systems</a></li>
+          <li><a href="#why-us">Specs</a></li>
+          <li><a href="#gallery">Showcase</a></li>
+          <li><a href="#contact">Deploy</a></li>
+        </ul>
+
+        <div class="social-links">
+          <a href="https://www.cuttingedgeproductions.tv" target="_blank" rel="noopener" aria-label="Website">
+            <i class="fa-solid fa-globe"></i>
+          </a>
+          <a href="mailto:info@cuttingedgeproductions.tv" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="tel:3103264500" aria-label="Call LA">
+            <i class="fa-solid fa-phone"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> CUTTING EDGE PRODUCTIONS. ALL RIGHTS RESERVED.</span>
+        <span>BROADCAST // MEETINGS // EVENTS // LOS ANGELES TV STUDIO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: AOS & Swiper via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // 1. Initialize AOS Scroll Animations
+    AOS.init({
+      once: true,
+      offset: 60,
+      duration: 750,
+      easing: 'ease-out-cubic'
+    });
+
+    // 2. Dynamic Copyright Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 3. Cursor Spotlight Follow
+    const spotlight = document.getElementById('cursor-spotlight');
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.left = `${e.clientX}px`;
+      spotlight.style.top = `${e.clientY}px`;
+    });
+
+    // 4. Navbar Scroll Effect & Active Section Highlighting
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      let current = '';
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 150;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinksContainer = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+      navLinksContainer.classList.toggle('mobile-open');
+    });
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => navLinksContainer.classList.remove('mobile-open'));
+    });
+
+    // 5. Vanilla JS Typewriter Effect
+    const phrases = [
+      'Your Next Project.',
+      'Large Scale Projection.',
+      'Broadcast & TV Studio.',
+      'High-Impact Live Events.'
+    ];
+    const typewriterEl = document.getElementById('typewriter');
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const currentPhrase = phrases[phraseIdx];
+      if (isDeleting) {
+        typewriterEl.textContent = currentPhrase.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typewriterEl.textContent = currentPhrase.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 45 : 85;
+
+      if (!isDeleting && charIdx === currentPhrase.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        speed = 350;
+      }
+
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 6. Animated Stat Counters on Scroll
+    const counters = document.querySelectorAll('.stat-number');
+    let countersStarted = false;
+
+    const runCounters = () => {
+      counters.forEach((counter) => {
+        const target = +counter.getAttribute('data-target');
+        const suffix = counter.getAttribute('data-suffix') || '';
+        const duration = 1600;
+        const stepTime = 20;
+        const steps = duration / stepTime;
+        const increment = target / steps;
+        let current = 0;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            counter.textContent = target + suffix;
+            clearInterval(timer);
+          } else {
+            counter.textContent = Math.floor(current) + suffix;
+          }
+        }, stepTime);
+      });
+    };
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !countersStarted) {
+        countersStarted = true;
+        runCounters();
+      }
+    }, { threshold: 0.35 });
+
+    const statsBar = document.querySelector('.stats-bar');
+    if (statsBar) statsObserver.observe(statsBar);
+
+    // 7. Initialize Swiper.js Testimonials Carousel
+    new Swiper('.testimonial-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 28,
+      loop: true,
+      autoplay: {
+        delay: 5500,
+        disableOnInteraction: false
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      },
+      breakpoints: {
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+      }
+    });
+
+    // 8. Vanilla JS Lightbox Gallery
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxBanner = document.getElementById('lightboxBanner');
+    const lightboxIcon = document.getElementById('lightboxIcon');
+    const lightboxCategory = document.getElementById('lightboxCategory');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxCta = document.getElementById('lightboxCta');
+
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        lightboxBanner.style.background = item.dataset.bg;
+        lightboxIcon.className = item.dataset.icon;
+        lightboxCategory.textContent = item.dataset.category;
+        lightboxTitle.textContent = item.dataset.title;
+        lightboxDesc.textContent = item.dataset.desc;
+        lightboxModal.classList.add('open');
+      });
+    });
+
+    const closeModal = () => lightboxModal.classList.remove('open');
+    lightboxClose.addEventListener('click', closeModal);
+    lightboxCta.addEventListener('click', closeModal);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // 9. Static Mailto Quote Form Handler (Zero Backend)
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const company = document.getElementById('clientCompany').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      const details = document.getElementById('projectDetails').value.trim();
+
+      const subject = encodeURIComponent(`Project Inquiry: ${service} — ${company || name}`);
+      const body = encodeURIComponent(
+        `Hello Bill & Cutting Edge Productions Team,\n\n` +
+        `Name: ${name}\n` +
+        `Company/Production: ${company || 'N/A'}\n` +
+        `Email: ${email}\n` +
+        `Service Requested: ${service}\n\n` +
+        `Project Details:\n${details}\n`
+      );
+
+      window.location.href = `mailto:info@cuttingedgeproductions.tv?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
